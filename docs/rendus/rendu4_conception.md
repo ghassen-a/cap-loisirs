@@ -15,8 +15,6 @@
 3. [Diagrammes UML](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#3-diagrammes-uml)
 4. [Navigation et maquettes](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#4-navigation-et-maquettes)
 5. [Architecture du projet](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#5-architecture-du-projet)
-6. [Récapitulatif des livrables](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#6-récapitulatif-des-livrables)
-7. [Prochaines étapes](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#7-prochaines-étapes)
 
 ------
 
@@ -582,108 +580,14 @@ Aucun changement n'a été apporté à la configuration définie dans le Rendu 3
 
 ------
 
-## 6. Récapitulatif des livrables
-
-### 6.1. Diagrammes produits
-
-✅ **Diagramme de contexte statique** - Identification de l'acteur Admin et du système
-
-✅ **Diagramme de cas d'utilisation** - 5 cas d'utilisation principaux avec relations include
-
-✅ **Diagramme d'activité** - Flux administrateur avec tous les parcours possibles
-
-✅ **Modèle Conceptuel de Données (MCD)** - Fourni par le bénévole, analysé et expliqué
-
-✅ **Modèle Logique de Données (MLD)** - Transformation en modèle relationnel avec clés
-
-✅ **Modèle Physique de Données** - Script SQL complet avec :
-
-- Création de la base et des 4 tables
-- Contraintes d'intégrité référentielle
-- Index pour optimisation
-- Structure prête pour l'insertion de données de test (Rendu 5)
-
-### 6.2. Design et ergonomie
-
-✅ **Charte graphique** - Disponible sur Figma avec palette de couleurs, typographie, principes de design
-
-✅ **Navigation** - Structure du menu et parcours utilisateur définis
-
-✅ **Wireframes** - Vues principales décrites :
-
-- Dashboard avec statistiques
-- Liste des adhérents avec recherche
-- Formulaire d'ajout d'adhérent
-- Calendrier des séances
-
-### 6.3. Architecture technique
-
-✅ **Structure des répertoires** - Organisation MVC préparée, documentation centralisée
-
-✅ **Sécurité** - Séparation public/privé respectée
-
-✅ **Configuration** - Environnement stable (Rendu 3)
-
-------
-
-## 7. Prochaines étapes (Rendu 5)
-
-### 7.1. Développement à réaliser
-
-**Phase 1 - Base de l'application :**
-
-- Configuration du routeur et du système MVC
-- Connexion à la base de données
-- Templates de base (header, footer, sidebar)
-
-**Phase 2 - CRUD Adhérents :**
-
-- Liste avec pagination et recherche
-- Formulaire de création
-- Modification et suppression
-
-**Phase 3 - CRUD Activités :**
-
-- Gestion complète des activités
-- Affichage des coûts et prix
-
-**Phase 4 - Gestion des Séances :**
-
-- Calendrier interactif
-- Planification de séances
-- Lien avec les activités
-
-**Phase 5 - Participations :**
-
-- Formulaire d'assignation adhérent/séance
-- Saisie des notes d'appréciation
-- Statistiques et visualisations
-
-### 7.2. Échéances
-
-- **Rendu 5** : 12/11/2025 (mise en ligne)
-- **Soutenance** : 13/11/2025
-
-### 7.3. Tests à prévoir
-
-- Tests de création/modification/suppression pour chaque entité
-- Tests d'intégrité référentielle
-- Tests de validation des formulaires
-- Tests de navigation
-- Tests de responsive design
-
-------
-
 ## Conclusion
 
 Ce document de conception pose les bases solides pour le développement de l'application du centre de loisirs. Tous les éléments nécessaires ont été définis :
 
-- ✅ La structure des données est modélisée (MCD, MLD, script SQL)
+- ✅ La structure des données est modélisée (MCD, MLD)
 - ✅ Les fonctionnalités sont identifiées (diagrammes UML)
 - ✅ L'interface utilisateur est conçue (navigation, wireframes, maquettes Figma)
 - ✅ L'architecture technique est définie (répertoires, sécurité)
-
-Le développement peut maintenant débuter en suivant cette conception, avec l'assurance que tous les aspects du projet ont été anticipés et réfléchis.
 
 ------
 
@@ -706,5 +610,4 @@ Les images suivantes sont référencées dans ce document :
 ### Liens externes
 
 - **Maquettes Figma** : [https://www.figma.com/design/fzYQ8UemEx0l5dmEJE8Tmk/Maquette_CentreDeLoisirs](https://www.figma.com/design/fzYQ8UemEx0l5dmEJE8Tmk/Maquette_CentreDeLoisirs?node-id=0-1&t=3jgLI0iBZWI9vi9T-1)
-- **Projet GitLab** : [Référentiel du projet Centre de Loisirs]
 - **Documentation Rendu 3** : Configuration de l'environnement de travail
