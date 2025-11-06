@@ -6,7 +6,7 @@
 
 // Configuration de la connexion
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'ran_cda_gestion');
+define('DB_NAME', 'centre_loisirs');
 define('DB_USER', 'ran_cda_user');
 define('DB_PASS', 'RanCda2024!Secure');
 define('DB_CHARSET', 'utf8mb4');
