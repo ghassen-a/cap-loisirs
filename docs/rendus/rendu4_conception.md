@@ -10,11 +10,11 @@
 
 ## Table des matières
 
-1. [Introduction](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#1-introduction)
-2. [Modélisation des données](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#2-modélisation-des-données)
-3. [Diagrammes UML](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#3-diagrammes-uml)
-4. [Navigation et maquettes](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#4-navigation-et-maquettes)
-5. [Architecture du projet](https://claude.ai/chat/6f0149e3-f49e-4d30-ad4a-3ff44c295400#5-architecture-du-projet)
+1. [Introduction]()
+2. [Modélisation des données]()
+3. [Diagrammes UML]()
+4. [Navigation et maquettes]()
+5. [Architecture du projet]()
 
 ------
 
