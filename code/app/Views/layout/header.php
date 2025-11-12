@@ -21,8 +21,8 @@
             </div>
         </div>
         <h1 class="page-title">
-            <i class="fas fa-<?php echo $pageIcon ?? 'home'; ?>"></i>
-            <?php echo $pageTitle ?? 'Dashboard'; ?>
+            <i class="fas fa-<?= $pageIcon ?? 'home' ?>"></i>
+            <?= $pageTitle ?? 'Dashboard' ?>
         </h1>
     </header>
 
