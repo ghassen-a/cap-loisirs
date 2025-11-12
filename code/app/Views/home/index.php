@@ -47,3 +47,24 @@ $pageIcon = "home";
         <?php endforeach; ?>
     <?php endif; ?>
 </section>
+
+<section class="activites-section" aria-labelledby="activites-populaires">
+    <h2 id="activites-populaires" class="section-title">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        Activités Populaires
+    </h2>
+    
+    <?php if (empty($activitesPopulaires)): ?>
+        <p style="color: #999; text-align: center; padding: 20px;">Aucune participation enregistrée</p>
+    <?php else: ?>
+        <?php foreach ($activitesPopulaires as $act): ?>
+        <article class="activite-item">
+            <div class="activite-info">
+                <h3 class="activite-name"><?= htmlspecialchars($act['nomActivite']) ?></h3>
+                <p class="activite-participants"><?= $act['nb_participants'] ?> participant<?= $act['nb_participants'] > 1 ? 's' : '' ?></p>
+            </div>
+            <i class="fas fa-star activite-badge" aria-hidden="true"></i>
+        </article>
+        <?php endforeach; ?>
+    <?php endif; ?>
+</section>

@@ -20,6 +20,18 @@ class HomeController {
             LIMIT 5
         ")->fetchAll();
         
+        // Activités populaires (top 3 avec le plus de participations)
+        $activitesPopulaires = $db->query("
+            SELECT a.nomActivite, COUNT(p.numAdherent) as nb_participants
+            FROM Activites a
+            LEFT JOIN Seances s ON a.numActivite = s.numActivite
+            LEFT JOIN Participe p ON s.numSeance = p.numSeance
+            GROUP BY a.numActivite, a.nomActivite
+            HAVING nb_participants > 0
+            ORDER BY nb_participants DESC
+            LIMIT 3
+        ")->fetchAll();
+        
         require_once __DIR__ . '/../Views/layout/header.php';
         require_once __DIR__ . '/../Views/home/index.php';
         require_once __DIR__ . '/../Views/layout/footer.php';
