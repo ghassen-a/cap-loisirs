@@ -3,14 +3,8 @@ $pageTitle = "Séances";
 $pageIcon = "calendar-alt";
 ?>
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-    <h2 style="margin: 0;">
-        <i class="fas fa-calendar-alt" style="color: #666;"></i>
-        Liste des Séances (<?php echo count($seances); ?>)
-    </h2>
-</div>
-
-<div class="card">
+<section class="seances-table">
+    <h2><i class="fas fa-calendar-alt"></i> Liste des Séances (<?= count($seances) ?>)</h2>
     <table>
         <thead>
             <tr>
@@ -23,12 +17,12 @@ $pageIcon = "calendar-alt";
         <tbody>
             <?php foreach ($seances as $s): ?>
             <tr>
-                <td><?= $s['numSeance'] ?></td>
-                <td><strong><?= htmlspecialchars($s['nomActivite']) ?></strong></td>
+                <td><strong><?= $s['numSeance'] ?></strong></td>
+                <td><?= htmlspecialchars($s['nomActivite']) ?></td>
                 <td><?= date('d/m/Y', strtotime($s['dateDebut'])) ?></td>
                 <td><?= date('H:i', strtotime($s['heureDebut'])) ?></td>
             </tr>
             <?php endforeach; ?>
         </tbody>
     </table>
-</div>
+</section>
