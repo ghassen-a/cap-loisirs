@@ -20,7 +20,7 @@ $pageIcon = "user-edit";
             </div>
         </div>
         
-        <div class="form-group">
+        <div class="form-group full-width">
             <label>Adresse *</label>
             <input type="text" name="adresse" value="<?= htmlspecialchars($adherent['adresse']) ?>" required>
         </div>
@@ -36,7 +36,7 @@ $pageIcon = "user-edit";
             </div>
         </div>
         
-        <div class="form-group">
+        <div class="form-group full-width">
             <label>Date de naissance *</label>
             <input type="date" name="dateNaissance" value="<?= $adherent['dateNaissance'] ?>" required>
         </div>
@@ -44,9 +44,7 @@ $pageIcon = "user-edit";
         <div class="form-actions">
             <a href="/adherents" class="btn btn-secondary">Annuler</a>
             <button type="submit" class="btn btn-primary">Enregistrer</button>
-            <button type="button" onclick="if(confirm('Supprimer cet adhérent ?')) document.getElementById('deleteForm').submit()" class="btn btn-danger">
-                Supprimer
-            </button>
+            <button type="button" onclick="if(confirm('Supprimer cet adhérent ?')) document.getElementById('deleteForm').submit()" class="btn btn-danger">Supprimer</button>
         </div>
     </form>
     
