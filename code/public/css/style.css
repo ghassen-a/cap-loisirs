@@ -1,4 +1,12 @@
-/* Reset et base */
+/* Variables */
+:root {
+    --primary: #FF6B35;
+    --secondary: #004E89;
+    --accent: #F7B801;
+    --gray: #666666;
+    --white: #FFFFFF;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,59 +14,44 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', sans-serif;
     background: #F5F5F5;
     color: #2B3E50;
 }
 
-:root {
-    --primary: #FF6B35;
-    --secondary: #004E89;
-    --accent: #F7B801;
-    --gray: #666666;
+/* Container Desktop */
+@media (min-width: 768px) {
+    body {
+        margin-left: 250px;
+    }
 }
 
-/* Container */
 .container {
     padding: 20px;
 }
 
 @media (min-width: 768px) {
-    body {
-        margin-left: 250px;
-    }
-    
     .container {
         padding: 30px 40px;
         max-width: 1320px;
     }
 }
 
-/* Page Header */
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
+/* Barre recherche */
 .search-bar {
-    flex: 1;
-    max-width: 400px;
+    margin-bottom: 20px;
 }
 
 .search-input {
-    width: 100%;
-    padding: 12px 20px;
+    flex: 1;
+    padding: 12px 15px;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-size: 14px;
-    background: white;
 }
 
 .btn-add {
-    padding: 12px 24px;
+    padding: 12px 20px;
     background: var(--primary);
     color: white;
     border: none;
@@ -68,8 +61,6 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: background 0.3s;
-    white-space: nowrap;
 }
 
 .btn-add:hover {
@@ -79,33 +70,13 @@ body {
 /* Grille Adhérents */
 .adherents-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 20px;
 }
 
-@media (max-width: 1024px) {
+@media (min-width: 768px) {
     .adherents-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    body {
-        margin-left: 0;
-        padding-bottom: 80px;
-    }
-    
-    .adherents-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .page-header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    
-    .search-bar {
-        max-width: 100%;
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -114,8 +85,7 @@ body {
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    border: 1px solid #e0e0e0;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.3s;
 }
 
 .adherent-card:hover {
@@ -126,7 +96,6 @@ body {
 .adherent-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
     margin-bottom: 15px;
 }
 
@@ -134,13 +103,12 @@ body {
     font-size: 18px;
     font-weight: 600;
     color: #333;
-    margin: 0 0 8px 0;
+    margin: 0 0 5px 0;
 }
 
 .adherent-ville {
     font-size: 14px;
     color: #666;
-    margin: 0;
     display: flex;
     align-items: center;
     gap: 5px;
@@ -162,18 +130,18 @@ body {
 
 .btn-action {
     flex: 1;
-    padding: 10px 16px;
+    padding: 10px;
     border-radius: 8px;
     text-align: center;
     font-size: 14px;
     font-weight: 500;
-    text-decoration: none;
+    border: none;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    transition: all 0.3s;
-    border: none;
+    gap: 5px;
+    text-decoration: none;
 }
 
 .btn-view {
@@ -197,19 +165,13 @@ body {
 /* Grille Activités */
 .activites-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 20px;
 }
 
-@media (max-width: 1024px) {
+@media (min-width: 768px) {
     .activites-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .activites-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -218,19 +180,16 @@ body {
     border-radius: 12px;
     padding: 20px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    border: 1px solid #e0e0e0;
     transition: transform 0.3s;
 }
 
 .activite-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .activite-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     margin-bottom: 15px;
     padding-bottom: 15px;
     border-bottom: 2px solid #f5f5f5;
@@ -239,7 +198,6 @@ body {
 .activite-header h3 {
     font-size: 18px;
     font-weight: 600;
-    color: #333;
     margin: 0;
 }
 
@@ -261,7 +219,6 @@ body {
 .price-item {
     display: flex;
     justify-content: space-between;
-    align-items: center;
 }
 
 .price-label {
@@ -272,7 +229,6 @@ body {
 .price-value {
     font-size: 16px;
     font-weight: 600;
-    color: #333;
 }
 
 .price-highlight {
@@ -288,4 +244,11 @@ body {
 .marge-value {
     color: #22c55e;
     font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-bottom: 80px;
+        margin-left: 0;
+    }
 }
