@@ -5,12 +5,10 @@ class HomeController {
         require_once __DIR__ . '/../Core/Database.php';
         $db = Database::getInstance()->getConnection();
         
-        // Stats
         $nbAdherents = $db->query("SELECT COUNT(*) as nb FROM Adherents")->fetch()['nb'];
         $nbActivites = $db->query("SELECT COUNT(*) as nb FROM Activites")->fetch()['nb'];
         $nbSeances = $db->query("SELECT COUNT(*) as nb FROM Seances")->fetch()['nb'];
         
-        // Prochaines séances
         $seances = $db->query("
             SELECT s.dateDebut, s.heureDebut, a.nomActivite 
             FROM Seances s 
@@ -20,7 +18,6 @@ class HomeController {
             LIMIT 5
         ")->fetchAll();
         
-        // Activités populaires (top 3 avec le plus de participations)
         $activitesPopulaires = $db->query("
             SELECT a.nomActivite, COUNT(p.numAdherent) as nb_participants
             FROM Activites a
@@ -31,6 +28,9 @@ class HomeController {
             ORDER BY nb_participants DESC
             LIMIT 3
         ")->fetchAll();
+        
+        $pageTitle = "Dashboard";
+        $pageIcon = "home";
         
         require_once __DIR__ . '/../Views/layout/header.php';
         require_once __DIR__ . '/../Views/home/index.php';

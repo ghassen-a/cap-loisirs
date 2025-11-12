@@ -1,15 +1,8 @@
-<?php 
-$pageTitle = "Adhérents"; 
-$pageIcon = "users";
-?>
-
-<!-- Barre de recherche HORS du container -->
 <div class="search-bar">
     <input type="text" class="search-input" placeholder="Rechercher un adhérent...">
     <a href="/adherents/create" class="btn-add">+ Ajouter</a>
 </div>
 
-<!-- Liste des adhérents -->
 <main class="adherents-list">
     <div class="adherents-grid">
         <?php foreach ($adherents as $adherent): ?>

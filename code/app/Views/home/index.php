@@ -1,31 +1,26 @@
-<?php 
-$pageTitle = "Dashboard"; 
-$pageIcon = "home";
-?>
-
-<section class="stats-section" aria-label="Statistiques du centre">
+<section class="stats-section">
     <article class="stat-card">
-        <i class="fas fa-users stat-icon" aria-hidden="true"></i>
+        <i class="fas fa-users stat-icon"></i>
         <div class="stat-number"><?= $nbAdherents ?></div>
         <div class="stat-label">Adhérents</div>
     </article>
 
     <article class="stat-card">
-        <i class="fas fa-dumbbell stat-icon" aria-hidden="true"></i>
+        <i class="fas fa-dumbbell stat-icon"></i>
         <div class="stat-number"><?= $nbActivites ?></div>
         <div class="stat-label">Activités</div>
     </article>
 
     <article class="stat-card">
-        <i class="fas fa-calendar-alt stat-icon" aria-hidden="true"></i>
+        <i class="fas fa-calendar-alt stat-icon"></i>
         <div class="stat-number"><?= $nbSeances ?></div>
         <div class="stat-label">Séances</div>
     </article>
 </section>
 
-<section class="seances-section" aria-labelledby="prochaines-seances">
-    <h2 id="prochaines-seances" class="section-title">
-        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+<section class="seances-section">
+    <h2 class="section-title">
+        <i class="fas fa-calendar-check"></i>
         Prochaines Séances
     </h2>
     
@@ -42,15 +37,15 @@ $pageIcon = "home";
                     </time>
                 </p>
             </div>
-            <button class="btn-details" aria-label="Voir les détails de la séance">Détails</button>
+            <button class="btn-details">Détails</button>
         </article>
         <?php endforeach; ?>
     <?php endif; ?>
 </section>
 
-<section class="activites-section" aria-labelledby="activites-populaires">
-    <h2 id="activites-populaires" class="section-title">
-        <i class="fas fa-star" aria-hidden="true"></i>
+<section class="activites-section">
+    <h2 class="section-title">
+        <i class="fas fa-star"></i>
         Activités Populaires
     </h2>
     
@@ -63,7 +58,7 @@ $pageIcon = "home";
                 <h3 class="activite-name"><?= htmlspecialchars($act['nomActivite']) ?></h3>
                 <p class="activite-participants"><?= $act['nb_participants'] ?> participant<?= $act['nb_participants'] > 1 ? 's' : '' ?></p>
             </div>
-            <i class="fas fa-star activite-badge" aria-hidden="true"></i>
+            <i class="fas fa-star activite-badge"></i>
         </article>
         <?php endforeach; ?>
     <?php endif; ?>

@@ -1,8 +1,3 @@
-<?php 
-$pageTitle = "Séances"; 
-$pageIcon = "calendar-alt";
-?>
-
 <section class="seances-table">
     <h2><i class="fas fa-calendar-alt"></i> Liste des Séances (<?= count($seances) ?>)</h2>
     <table>

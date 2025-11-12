@@ -1,21 +1,24 @@
 <?php
 
+require_once __DIR__ . '/../Models/Adherent.php';
+
 class AdherentController {
-    private $model;
-
-    public function __construct() {
-        require_once __DIR__ . '/../Models/Adherent.php';
-        $this->model = new Adherent();
-    }
-
     public function index(): void {
-        $adherents = $this->model->getAll();
+        $adherent = new Adherent();
+        $adherents = $adherent->getAll();
+        
+        $pageTitle = "Adhérents";
+        $pageIcon = "users";
+        
         require_once __DIR__ . '/../Views/layout/header.php';
         require_once __DIR__ . '/../Views/adherents/index.php';
         require_once __DIR__ . '/../Views/layout/footer.php';
     }
 
     public function create(): void {
+        $pageTitle = "Ajouter un Adhérent";
+        $pageIcon = "user-plus";
+        
         require_once __DIR__ . '/../Views/layout/header.php';
         require_once __DIR__ . '/../Views/adherents/create.php';
         require_once __DIR__ . '/../Views/layout/footer.php';
@@ -23,33 +26,44 @@ class AdherentController {
 
     public function store(): void {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->model->create($_POST);
+            $adherent = new Adherent();
+            $adherent->create($_POST);
             header('Location: /adherents');
             exit;
         }
     }
 
     public function edit(): void {
-        $id = $_GET['id'] ?? 0;
-        $adherent = $this->model->getById($id);
-        require_once __DIR__ . '/../Views/layout/header.php';
-        require_once __DIR__ . '/../Views/adherents/edit.php';
-        require_once __DIR__ . '/../Views/layout/footer.php';
+        $id = $_GET['id'] ?? null;
+        if ($id) {
+            $adherent = new Adherent();
+            $data = $adherent->getById($id);
+            
+            $pageTitle = "Modifier un Adhérent";
+            $pageIcon = "user-edit";
+            
+            require_once __DIR__ . '/../Views/layout/header.php';
+            require_once __DIR__ . '/../Views/adherents/edit.php';
+            require_once __DIR__ . '/../Views/layout/footer.php';
+        }
     }
 
     public function update(): void {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->model->update($_POST['id'], $_POST);
+            $adherent = new Adherent();
+            $adherent->update($_POST['numAdherent'], $_POST);
             header('Location: /adherents');
             exit;
         }
     }
 
     public function delete(): void {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->model->delete($_POST['id']);
-            header('Location: /adherents');
-            exit;
+        $id = $_POST['numAdherent'] ?? null;
+        if ($id) {
+            $adherent = new Adherent();
+            $adherent->delete($id);
         }
+        header('Location: /adherents');
+        exit;
     }
 }
