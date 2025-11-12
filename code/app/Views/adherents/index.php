@@ -3,11 +3,9 @@ $pageTitle = "Adhérents";
 $pageIcon = "users";
 ?>
 
-<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-    <div class="search-bar" style="flex: 1; max-width: 400px;">
-        <input type="text" class="search-input" placeholder="Rechercher un adhérent..." style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px;">
-    </div>
-    <a href="/adherents/create" class="btn-add" style="padding: 12px 20px; background: #FF6B35; color: white; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px;">
+    <input type="text" placeholder="Rechercher un adhérent..." style="flex: 1; max-width: 400px; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;">
+    <a href="/adherents/create" style="padding: 12px 20px; background: #FF6B35; color: white; border: none; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap;">
         <i class="fas fa-plus"></i> Ajouter
     </a>
 </div>
