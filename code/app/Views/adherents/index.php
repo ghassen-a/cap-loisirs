@@ -3,16 +3,16 @@ $pageTitle = "Adhérents";
 $pageIcon = "users";
 ?>
 
-<div class="page-header">
-    <div class="search-bar">
-        <input type="text" class="search-input" placeholder="Rechercher un adhérent..." aria-label="Rechercher un adhérent">
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+    <div class="search-bar" style="flex: 1; max-width: 400px;">
+        <input type="text" class="search-input" placeholder="Rechercher un adhérent..." style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 8px;">
     </div>
-    <a href="/adherents/create" class="btn-add" aria-label="Ajouter un adhérent">
+    <a href="/adherents/create" class="btn-add" style="padding: 12px 20px; background: #FF6B35; color: white; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px;">
         <i class="fas fa-plus"></i> Ajouter
     </a>
 </div>
 
-<section class="adherents-grid" aria-label="Liste des adhérents">
+<section class="adherents-grid">
     <?php foreach ($adherents as $adherent): ?>
     <article class="adherent-card">
         <div class="adherent-header">
