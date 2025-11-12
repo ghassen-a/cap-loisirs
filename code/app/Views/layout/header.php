@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cap Loisirs - Centre de Loisirs</title>
+    <title>Cap Loisirs</title>
     <link rel="stylesheet" href="/css/navigation.css">
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
             </div>
         </div>
         <h1 class="page-title">
-            <i class="fas fa-home"></i>
+            <i class="fas fa-<?php echo isset($pageIcon) ? $pageIcon : 'home'; ?>"></i>
             <span><?php echo $pageTitle ?? 'Dashboard'; ?></span>
         </h1>
     </header>

@@ -6,12 +6,13 @@ require_once __DIR__ . '/../app/Core/Router.php';
 
 $router = new Router();
 
-// Routes GET
+// Routes principales
 $router->addRoute('GET', '/', 'HomeController', 'index');
 $router->addRoute('GET', 'adherents', 'AdherentController', 'index');
 $router->addRoute('GET', 'adherents/create', 'AdherentController', 'create');
 $router->addRoute('GET', 'adherents/edit', 'AdherentController', 'edit');
 $router->addRoute('GET', 'activites', 'ActiviteController', 'index');
+$router->addRoute('GET', 'seances', 'SeanceController', 'index');
 
 // Routes POST
 $router->addRoute('POST', 'adherents/store', 'AdherentController', 'store');

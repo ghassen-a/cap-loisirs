@@ -1,0 +1,52 @@
+/* Stats bar minimaliste */
+.stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    gap: 20px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 36px;
+    font-weight: 600;
+    color: #333;
+}
+
+.stat-text {
+    font-size: 13px;
+    color: #666;
+    text-transform: lowercase;
+}
+
+.stat-separator {
+    font-size: 24px;
+    color: #ddd;
+}
+
+/* Liste séances simple */
+.seances-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.seance-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.seance-item:last-child {
+    border-bottom: none;
+}
