@@ -3,35 +3,35 @@ $pageTitle = "Activités";
 $pageIcon = "dumbbell";
 ?>
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+<div class="page-header">
     <h2 style="margin: 0;">
-        <i class="fas fa-dumbbell" style="color: #666;"></i>
-        Liste des Activités (<?php echo count($activites); ?>)
+        <i class="fas fa-dumbbell"></i>
+        Catalogue des Activités
     </h2>
 </div>
 
-<div class="card">
-    <table>
-        <thead>
-            <tr>
-                <th>N°</th>
-                <th>Activité</th>
-                <th>Coût unitaire</th>
-                <th>Prix unitaire</th>
-                <th>Marge</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($activites as $activite): ?>
-            <?php $marge = $activite['prixUnitaire'] - $activite['coutUnitaire']; ?>
-            <tr>
-                <td><?php echo htmlspecialchars($activite['numActivite']); ?></td>
-                <td><strong><?php echo htmlspecialchars($activite['nomActivite']); ?></strong></td>
-                <td><?php echo number_format($activite['coutUnitaire'], 2); ?> €</td>
-                <td><?php echo number_format($activite['prixUnitaire'], 2); ?> €</td>
-                <td><strong><?php echo number_format($marge, 2); ?> €</strong></td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-</div>
+<section class="activites-grid" aria-label="Liste des activités">
+    <?php foreach ($activites as $activite): ?>
+    <?php $marge = $activite['prixUnitaire'] - $activite['coutUnitaire']; ?>
+    <article class="activite-card">
+        <div class="activite-header">
+            <h3><?= htmlspecialchars($activite['nomActivite']) ?></h3>
+            <span class="activite-badge">#<?= $activite['numActivite'] ?></span>
+        </div>
+        <div class="activite-pricing">
+            <div class="price-item">
+                <span class="price-label">Coût</span>
+                <span class="price-value"><?= number_format($activite['coutUnitaire'], 2) ?> €</span>
+            </div>
+            <div class="price-item">
+                <span class="price-label">Prix</span>
+                <span class="price-value price-highlight"><?= number_format($activite['prixUnitaire'], 2) ?> €</span>
+            </div>
+            <div class="price-item marge">
+                <span class="price-label">Marge</span>
+                <span class="price-value marge-value"><?= number_format($marge, 2) ?> €</span>
+            </div>
+        </div>
+    </article>
+    <?php endforeach; ?>
+</section>

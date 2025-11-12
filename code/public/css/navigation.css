@@ -1,14 +1,11 @@
+/* Variables */
 :root {
     --primary: #FF6B35;
     --secondary: #004E89;
-    --accent: #F7B801;
-    --white: #FFFFFF;
-    --gray: #666666;
-    --light-gray: #EDEDED;
-    --text: #2B3E50;
-    --background: #F5F5F5;
+    --sidebar-width: 250px;
 }
 
+/* Reset */
 * {
     margin: 0;
     padding: 0;
@@ -16,19 +13,20 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background-color: var(--background);
-    color: var(--text);
-    padding-bottom: 70px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #F5F5F5;
+    padding-bottom: 80px;
 }
 
+/* ========================================
+   HEADER
+   ======================================== */
 .header {
-    background-color: var(--secondary);
-    color: var(--white);
+    background: var(--secondary);
+    color: white;
     padding: 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: relative;
+    z-index: 50;
 }
 
 .top-bar {
@@ -41,7 +39,7 @@ body {
 .menu-toggle {
     background: none;
     border: none;
-    color: var(--white);
+    color: white;
     font-size: 24px;
     cursor: pointer;
 }
@@ -51,62 +49,135 @@ body {
     font-weight: bold;
 }
 
-.page-title {
+.user-menu {
     font-size: 24px;
-    font-weight: bold;
+    cursor: pointer;
 }
 
+.page-title {
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ========================================
+   SIDEBAR MOBILE (cachée par défaut)
+   ======================================== */
 .sidebar {
     position: fixed;
-    left: -280px;
+    left: -300px;
     top: 0;
     width: 280px;
     height: 100vh;
-    background-color: var(--secondary);
-    color: var(--white);
-    padding: 20px;
-    transition: left 0.3s ease;
+    background: white;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    transition: left 0.3s;
     z-index: 1000;
+    overflow-y: auto;
 }
 
 .sidebar.active {
     left: 0;
 }
 
-.sidebar-nav {
+.sidebar-header {
+    padding: 20px;
+    background: var(--secondary);
+    color: white;
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.sidebar-separator {
+    height: 1px;
+    background: #e0e0e0;
+    margin: 10px 20px;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.sidebar-nav li {
+    margin: 0;
 }
 
 .sidebar-nav .nav-link {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 15px;
-    color: var(--white);
+    gap: 15px;
+    padding: 15px 20px;
+    color: #333;
     text-decoration: none;
-    border-radius: 8px;
+    transition: background 0.3s;
 }
 
 .sidebar-nav .nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: #f5f5f5;
 }
 
-.sidebar-nav .nav-link.active {
-    background-color: var(--primary);
+.sidebar-nav .nav-link i {
+    font-size: 20px;
+    width: 24px;
+    color: #666;
 }
 
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 999;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========================================
+   CONTAINER
+   ======================================== */
+.container {
+    padding: 20px;
+    max-width: 100%;
+}
+
+/* ========================================
+   BOTTOM NAV MOBILE
+   ======================================== */
 .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background-color: var(--white);
+    background: white;
     display: flex;
     justify-content: space-around;
     padding: 10px 0;
-    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
     z-index: 100;
 }
 
@@ -115,39 +186,92 @@ body {
     flex-direction: column;
     align-items: center;
     text-decoration: none;
-    color: var(--gray);
+    color: #666;
+    transition: color 0.3s;
+    flex: 1;
+    padding: 5px;
 }
 
+.bottom-nav .nav-item:hover,
 .bottom-nav .nav-item.active {
     color: var(--primary);
 }
 
+.bottom-nav .nav-item i {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.nav-label {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ========================================
+   VERSION DESKTOP (768px+)
+   ======================================== */
 @media (min-width: 768px) {
-    .menu-toggle { display: none; }
-    .sidebar { left: 0; }
-    body { padding-left: 280px; padding-bottom: 0; }
-    .bottom-nav { display: none; }
+    body {
+        padding-bottom: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Header reste en haut */
+    .header {
+        padding: 25px 40px;
+    }
+    
+    .menu-toggle {
+        display: none;
+    }
+    
+    .page-title {
+        font-size: 28px;
+    }
+    
+    /* Layout avec sidebar fixe */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: var(--sidebar-width);
+        height: 100vh;
+        padding-top: 20px;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    }
+    
+    .sidebar-header,
+    .sidebar-close {
+        display: none;
+    }
+    
+    .overlay {
+        display: none;
+    }
+    
+    /* Container décalé */
+    .container {
+        margin-left: var(--sidebar-width);
+        padding: 30px 40px;
+        max-width: calc(1320px + var(--sidebar-width));
+    }
+    
+    /* Bottom nav cachée */
+    .bottom-nav {
+        display: none;
+    }
 }
 
-/* Fix navigation liste */
-.sidebar-nav {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.sidebar-nav li {
-    margin: 0;
-}
-
-.bottom-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.seances-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+/* ========================================
+   VERSION LARGE DESKTOP (1024px+)
+   ======================================== */
+@media (min-width: 1024px) {
+    .header {
+        padding: 30px 50px;
+    }
+    
+    .container {
+        padding: 40px 50px;
+    }
 }
