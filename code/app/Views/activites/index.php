@@ -1,9 +1,3 @@
-<div style="text-align: center; margin-bottom: 30px; padding: 20px; background: white;">
-    <h2 style="font-size: 24px; color: #333; margin: 0;">
-        <i class="fas fa-dumbbell"></i> Catalogue des Activités
-    </h2>
-</div>
-
 <main class="adherents-list">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
         <?php foreach ($activites as $activite): ?>
