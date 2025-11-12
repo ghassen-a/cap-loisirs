@@ -1,27 +1,23 @@
 <?php $pageTitle = "Adhérents"; ?>
-
+<div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+    <h2>👥 Adhérents (<?php echo count($adherents); ?>)</h2>
+    <a href="/adherents/create" class="btn btn-primary">+ Ajouter</a>
+</div>
 <div class="card">
-    <h2>📋 Liste des Adhérents</h2>
-    <p>Total : <?php echo count($adherents); ?> adhérent(s)</p>
-    
     <table>
         <thead>
-            <tr>
-                <th>N°</th>
-                <th>Nom</th>
-                <th>Prénom</th>
-                <th>Ville</th>
-                <th>Date naissance</th>
-            </tr>
+            <tr><th>N°</th><th>Nom</th><th>Prénom</th><th>Ville</th><th>Actions</th></tr>
         </thead>
         <tbody>
-            <?php foreach ($adherents as $adherent): ?>
+            <?php foreach ($adherents as $a): ?>
             <tr>
-                <td><?php echo htmlspecialchars($adherent['numAdherent']); ?></td>
-                <td><?php echo htmlspecialchars($adherent['nom']); ?></td>
-                <td><?php echo htmlspecialchars($adherent['prenom']); ?></td>
-                <td><?php echo htmlspecialchars($adherent['ville']); ?></td>
-                <td><?php echo date('d/m/Y', strtotime($adherent['dateNaissance'])); ?></td>
+                <td><?= $a['numAdherent'] ?></td>
+                <td><?= htmlspecialchars($a['nom']) ?></td>
+                <td><?= htmlspecialchars($a['prenom']) ?></td>
+                <td><?= htmlspecialchars($a['ville']) ?></td>
+                <td>
+                    <a href="/adherents/edit?id=<?= $a['numAdherent'] ?>" class="btn btn-primary">✏️</a>
+                </td>
             </tr>
             <?php endforeach; ?>
         </tbody>

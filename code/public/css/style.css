@@ -46,3 +46,10 @@ table th {
     background-color: var(--light-gray);
     font-weight: 600;
 }
+
+.form-row { display: flex; gap: 15px; }
+.form-group { flex: 1; margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+.form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+.form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.btn-secondary { background: #999; color: white; }
