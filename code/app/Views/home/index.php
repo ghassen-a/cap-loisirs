@@ -3,41 +3,47 @@ $pageTitle = "Dashboard";
 $pageIcon = "home";
 ?>
 
-<section class="stats-bar" aria-label="Statistiques du centre">
-    <article class="stat-item">
-        <span class="stat-value"><?= $nbAdherents ?></span>
-        <span class="stat-text">adhérents</span>
+<section class="stats-section" aria-label="Statistiques du centre">
+    <article class="stat-card">
+        <i class="fas fa-users stat-icon" aria-hidden="true"></i>
+        <div class="stat-number"><?= $nbAdherents ?></div>
+        <div class="stat-label">Adhérents</div>
     </article>
-    <span class="stat-separator" aria-hidden="true">|</span>
-    <article class="stat-item">
-        <span class="stat-value"><?= $nbActivites ?></span>
-        <span class="stat-text">activités</span>
+
+    <article class="stat-card">
+        <i class="fas fa-dumbbell stat-icon" aria-hidden="true"></i>
+        <div class="stat-number"><?= $nbActivites ?></div>
+        <div class="stat-label">Activités</div>
     </article>
-    <span class="stat-separator" aria-hidden="true">|</span>
-    <article class="stat-item">
-        <span class="stat-value"><?= $nbSeances ?></span>
-        <span class="stat-text">séances</span>
+
+    <article class="stat-card">
+        <i class="fas fa-calendar-alt stat-icon" aria-hidden="true"></i>
+        <div class="stat-number"><?= $nbSeances ?></div>
+        <div class="stat-label">Séances</div>
     </article>
 </section>
 
-<section class="card" style="margin-top: 30px;" aria-labelledby="prochaines-seances">
-    <h2 id="prochaines-seances" style="margin-bottom: 15px; color: #333; font-weight: 500;">Prochaines séances</h2>
+<section class="seances-section" aria-labelledby="prochaines-seances">
+    <h2 id="prochaines-seances" class="section-title">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+        Prochaines Séances
+    </h2>
     
     <?php if (empty($seances)): ?>
-        <p style="color: #999;">Aucune séance programmée</p>
+        <p style="color: #999; text-align: center; padding: 20px;">Aucune séance programmée</p>
     <?php else: ?>
-        <ul class="seances-list">
-            <?php foreach ($seances as $s): ?>
-            <li class="seance-item">
-                <strong><?= htmlspecialchars($s['nomActivite']) ?></strong>
-                <span style="color: #666;">
+        <?php foreach ($seances as $s): ?>
+        <article class="seance-item">
+            <div class="seance-info">
+                <h3 class="seance-name"><?= htmlspecialchars($s['nomActivite']) ?></h3>
+                <p class="seance-date">
                     <time datetime="<?= $s['dateDebut'] ?>T<?= $s['heureDebut'] ?>">
-                        <?= date('d/m/Y', strtotime($s['dateDebut'])) ?> 
-                        à <?= date('H:i', strtotime($s['heureDebut'])) ?>
+                        <?= date('d/m/Y', strtotime($s['dateDebut'])) ?> à <?= date('H:i', strtotime($s['heureDebut'])) ?>
                     </time>
-                </span>
-            </li>
-            <?php endforeach; ?>
-        </ul>
+                </p>
+            </div>
+            <button class="btn-details" aria-label="Voir les détails de la séance">Détails</button>
+        </article>
+        <?php endforeach; ?>
     <?php endif; ?>
 </section>
